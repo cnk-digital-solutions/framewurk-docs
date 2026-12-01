@@ -10,9 +10,9 @@ It is a root-level widget for V3 pages and comes in three variants that share mo
 
 | Variant | Children | Use it when |
 | --- | --- | --- |
-| **Products (Ungrouped)** | [Product](/plugins/products/product) | All products belong together in one row |
+| **Products (Ungrouped)** | [Product](/plugins/products/product), and optionally a [Products Heading (Mobile)](#the-mobile-heading) | All products belong together in one row |
 | **Products (Grouped)** | [Product Group](/plugins/products/product-group), each holding Products | Products fall into named families (for example digital, print, professional) and visitors are able to filter by family |
-| **Products (Mix)** | [Product Group](/plugins/products/product-group#under-products-mix), each holding Products | The section is built from rows of different sizes, for example one offer across the full width above a row of three. Each group is a row |
+| **Products (Mix)** | [Product Group](/plugins/products/product-group#under-products-mix), each holding Products, and optionally a [Products Heading (Mobile)](#the-mobile-heading) | The section is built from rows of different sizes, for example one offer across the full width above a row of three. Each group is a row |
 
 Each [Product](/plugins/products/product) child points at a [product category](/products-v3/product-category) managed in the Product Manager admin, and the name, price, packshot, intro text and overlay content come from there when the page loads, for the visitor's country.
 
@@ -51,7 +51,7 @@ The variants share most of the form, arranged in the following groups. **Product
 
 ### Product Heading
 
-On **Products (Ungrouped)** and **Products (Mix)**. The heading belongs to the **Subscribe** tab: **Compare** and **Why the FT** do not show it. For a heading on phones, add a **Products Heading (Mobile)**, see [the mobile heading](#the-mobile-heading).
+On **Products (Ungrouped)** and **Products (Mix)**. The heading shows from M up (740px and up) and belongs to the **Subscribe** tab: **Compare** and **Why the FT** do not show it. For a heading on phones, add a **Products Heading (Mobile)**, see [the mobile heading](#the-mobile-heading).
 
 ### Layout configuration
 
@@ -213,7 +213,9 @@ The containers follow the tab however it was opened: a click in the bar, a [URL 
 
 ### The mobile heading
 
-**Products Heading (Mobile)** is a heading line for phones (below 740px). Placed inside **Products (Ungrouped)** or **Products (Mix)**, it sits under the navigation bar and shows on **Subscribe** only: **Compare** and **Why the FT** hide it, with nothing to set. Placed at the root of the page, it stays whatever the tab. To make it fold with the hero, put it inside the hero's Collapsible Content Container, before or after the hero.
+**Products Heading (Mobile)** is a heading line for phones (below 740px). Placed inside **Products (Ungrouped)** or **Products (Mix)**, it sits under the navigation bar, above the subscription check strip, and shows on **Subscribe** only: **Compare** and **Why the FT** hide it, with nothing to set. With **Show navigation** off it is the top of the section. A section shows one mobile heading: a second one inside the same section is not shown.
+
+Placed at the root of the page, it stays whatever the tab. To make it fold with the hero, put it inside the hero's Collapsible Content Container, before or after the hero.
 
 ### Switching the tab from elsewhere on the page
 
