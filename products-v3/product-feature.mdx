@@ -1,0 +1,58 @@
+---
+title: "Product feature"
+description: "One thing an offer includes, written once and reused: a line of the single product view and a row of the comparison table."
+icon: "list-checks"
+---
+
+A **product feature** is one thing an offer includes, written once and reused. A [product detail](/products-v3/product-detail#product-features) lists the features of its product, and any number of product details can list the same feature. It can show in two places: in the **Features** plugin of the [single product view](/products-v3/product-detail#single-product-view), and as a row of the [comparison table](/plugins/products#the-comparison-table). They are managed under **Product features**.
+
+Changing a feature changes it for every product that lists it. What differs from product to product goes in its [parameters](#parameters).
+
+## Where a feature shows
+
+| Place | The feature shows when |
+| --- | --- |
+| Single product view | **Show in product overlay** is ticked. **Customise**, next to the feature on a product detail, can decide this for that product alone. |
+| Comparison table | **Show comparison table** is ticked and the feature is in a [product feature group](/products-v3/product-feature-group). Nothing sets this per product. |
+
+A feature that is in no group has no row in the comparison table, whatever its settings.
+
+One feature can serve both places. Keep a single feature when the comparison table only needs other wording, which the overrides of the **Name and Description** layout give it. Use two features, one per place, when the table compares the plans by something the single product view does not list.
+
+## In the single product view
+
+The **Features** plugin lists the features of the product detail in the order they have there. Each one shows its **Feature name** in bold, followed by its **Description**. The [Cart Abandon Overlay](/products-v3/product-detail#in-the-cart-abandon-overlay) shows the same list.
+
+## In the comparison table
+
+A feature is one row of the table, under the heading of its [group](/products-v3/product-feature-group). The row shows when at least one of the compared products lists the feature. Each column shows the feature as its own product has it, with that product's [parameter](#parameters) values.
+
+**Comparison table layout** decides what a column shows:
+
+| Layout | A product that lists the feature | A product that does not |
+| --- | --- | --- |
+| **Tick and name** | A tick above the feature name | A dash above the feature name |
+| **Name and Description** | The feature name and the description, or their overrides for the comparison table | A dash |
+| **Large text** | The **Large text** above the **Short feature name** | A dash |
+
+### Name and Description below 740px
+
+Below M (740px) the columns are too narrow for a description each, so a **Name and Description** row splits in two:
+
+- The name and the description show once, across the full width of the table. They are the ones of the first compared product that lists the feature.
+- Under them, each column shows what **Additional mobile information** asks for: a tick, with the **Text** under it when there is one, or the **Text** on its own. A product that does not list the feature shows a dash.
+
+Because the description is shared there, a value that differs between the products belongs in **Text**, which every column shows for its own product.
+
+The other two layouts look the same at every width.
+
+## Parameters
+
+The texts of a feature can hold up to five placeholders, `#param1#` to `#param5#`. Each product detail fills them with its own values, through **Customise**. One feature that reads `Read on #param1# devices` then says three devices for one product and five for another.
+
+- The placeholders work in **Feature name**, **Description**, the two overrides for the comparison table, **Large text**, **Short feature name** and both **Text** fields.
+- A product detail that sets no value gets the default of the feature, **Param 1 default** to **Param 5 default**. With neither, the placeholder is removed from the text.
+
+## Dependencies
+
+Deleting a feature takes it off every product detail that lists it, together with the values set there, and out of its product feature groups.

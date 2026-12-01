@@ -1,0 +1,32 @@
+---
+title: "Product feature group"
+description: "A heading of the comparison table and the feature rows under it, in order."
+icon: "rows-3"
+---
+
+A **product feature group** is a section of the [comparison table](/plugins/products#the-comparison-table): a heading with the rows of its [product features](/products-v3/product-feature) under it. Together the groups decide which features the table can show, and in what order. They are managed under **Product feature groups**.
+
+There is one set of groups for the whole site. Every comparison table uses it, on whatever page and for whichever products. A [Products](/plugins/products) widget has no groups of its own.
+
+## What the table shows
+
+- A group gives a row to each of its features that has **Show comparison table** ticked and that at least one of the compared products lists.
+- A group without such a row is left out, heading included. The table can therefore change as the visitor picks other plans in the dropdowns.
+- A feature that is in several groups has a row under each of them.
+- A feature that is in no group has no row.
+
+See [In the comparison table](/products-v3/product-feature#in-the-comparison-table) for what a row looks like.
+
+## Order
+
+- The groups show in the order of the **Product feature groups** list. Drag a group by the handle in its **Ordering** column to move it.
+- The rows of a group show in the order of its **Features**. The order the features have on a product detail plays no part here: that one is for the [single product view](/products-v3/product-feature#in-the-single-product-view).
+
+## Name
+
+**Name** is the heading visitors read above the rows of the group.
+
+## Dependencies
+
+- Deleting a group leaves its features in place. Their rows leave the comparison table, unless another group holds them.
+- Deleting a product feature takes it out of its groups.
