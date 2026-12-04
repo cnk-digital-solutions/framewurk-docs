@@ -30,8 +30,6 @@ Every slot can name up to three sources. They are tried in this order, and the f
 2. **via Offer API**: a single Offer API price code chosen with the price picker. A code names an offer, a rate plan and one or more charges; the charges are added up.
 3. **Price code**: a legacy price code. The price comes from the print price entries for the visitor's country, or failing that from the digital price entries of the country's price group, both under the **Prices: Manual** admin section.
 
-At least one primary source is required. Saving without one fails with "Please provide the price code (regular or via the Offer API below)".
-
 ### Period, rounding and savings
 
 The **Price expression** carries a **Period**: weekly, monthly, quarterly, six-monthly or annual. The lookup asks each source for the price of that period. When a source only has a price for a different term, the price is converted to the expression's period. In countries configured for it (JPN, KOR), the price is rounded up to a whole number.
@@ -62,13 +60,11 @@ Otherwise the card is hidden and the other cards close up, see [What visitors se
 
 ## The admin list
 
-The list shows the name, copy tag, charge group, price code and Offer API price code of each category. It can be filtered by price code, copy tag and charge group, and searched by name. Each row also has a **Clone** link and a **Preview** link.
-
 **Clone** creates a copy named "Copy of: ..." with the same settings and opens it for editing. Product details are not copied: the clone shares the copy tag, so it shares the product details too.
 
 ## Preview
 
-**Preview** shows the product cards of the **Subscribe** tab for this category without a page. It is a link next to **Clone** on each row of the list and a button next to **History** on the category's own page, and it opens in a new tab.
+**Preview** shows the product cards of the **Subscribe** tab for this category without a page. It is a link next to **Clone** on each row of the list and a button next to **History** on the category's own page.
 
 The page has four frames, one per row size: a row of four, three, two and one products. Every card of a row is this category, repeated, so you see the same product in each layout of the [Products](/plugins/products) widget. The cards carry the category's own prices for the chosen country, with its full price, follow-up price and discount label.
 

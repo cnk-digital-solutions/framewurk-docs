@@ -27,7 +27,7 @@ The [product detail](/products-v3/product-detail) is found through the copy tag,
 
 ## Copy
 
-- **Offer label** is the highlight label at the top of the overlay, shown in capitals as white text on black. It starts as **Exclusive offer**. Leave it blank for an overlay without a label.
+- **Offer label** is the highlight label at the top of the overlay, shown in capitals as white text on black. Leave it blank for an overlay without a label.
 - **Offer name** is the heading of the overlay, used instead of the product name from the product detail. `#price#` in it is replaced by the price as the price line shows it: the full price struck through, then the primary price.
 - **Offer description** replaces the **Product description (single product)** of the product detail when it is set. `#price#` in it is replaced by the price as the price line shows it, as in the heading. When it is blank, the product detail's text is shown. Either text can place the follow-up sentence with a `#followup_price_sentence#` placeholder, see [Pricing](#pricing).
 - **Hide price line** leaves the price line out of the overlay: the heading is followed by the description. The price can still appear in the heading or the description through `#price#`. The primary price is still required, since the overlay only opens when one resolves for the visitor's country.
@@ -54,7 +54,7 @@ The overlay fetches the entity for the visitor's country after the page renders.
 
 ## The admin list
 
-The list shows the name, copy tag, charge group, price code and Offer API price code of each entity, with the same filters, search and **Clone** link as the product categories. A clone shares the copy tag, so it shares the product details too. Each row also has a **Preview** link, see [Preview](#preview).
+**Clone** works as it does for the [product categories](/products-v3/product-category#the-admin-list). A clone shares the copy tag, so it shares the product details too.
 
 ## Preview
 
