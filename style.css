@@ -152,17 +152,143 @@ html[data-current-path="/login"] img.max-w-28 {
   max-width: 230px;
 } 
 
-/* Mermaid diagrams: a clickable entity keeps its normal text weight so the labels fit their boxes; only its bold title is underlined */
-svg[aria-roledescription] a {
-  font-weight: inherit;
-  text-decoration: none;
-}
-
-svg[aria-roledescription] a strong {
-  text-decoration: underline;
-}
-
 /* Firefox renders bold labels wider than mermaid measured them; let a label overflow its measuring box */
 svg[aria-roledescription] foreignObject {
   overflow: visible;
+}
+
+/* Products: V3 overview, the interactive entity diagram (products-v3-flow.js) */
+.pv3-flow {
+  height: 640px;
+  margin: 1rem 0 1.5rem;
+  border: 1px solid var(--default-border-color);
+  border-radius: 0.5rem;
+  overflow: hidden;
+}
+
+.pv3-flow .react-flow__node {
+  cursor: grab;
+}
+
+.pv3-flow__node {
+  border: 1px solid #9370db;
+  border-radius: 6px;
+  background: #fff;
+  color: #1f2937;
+  font-size: 13px;
+  line-height: 1;
+  white-space: nowrap;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.08);
+}
+
+.pv3-flow__name,
+.pv3-flow__field {
+  position: relative;
+  padding: 0 14px;
+}
+
+.pv3-flow__name {
+  height: 36px;
+  line-height: 36px;
+  border-radius: 5px 5px 0 0;
+  background: #ececff;
+  font-weight: 600;
+}
+
+.pv3-flow__name:last-child {
+  border-radius: 5px;
+}
+
+.pv3-flow__name a {
+  color: inherit;
+  font-weight: inherit;
+  text-decoration: underline;
+  border: 0;
+}
+
+.pv3-flow__field {
+  height: 32px;
+  line-height: 32px;
+  border-top: 1px solid #e5e7eb;
+}
+
+.pv3-flow__node--plugin {
+  border-color: #b8960b;
+}
+
+.pv3-flow__node--plugin .pv3-flow__name {
+  background: #fff3b0;
+}
+
+.pv3-flow__node--price {
+  border-color: #d9822b;
+}
+
+.pv3-flow__node--price .pv3-flow__name {
+  background: #ffe0b2;
+}
+
+.pv3-flow__node--copy {
+  border-color: #4a7bd0;
+}
+
+.pv3-flow__node--copy .pv3-flow__name {
+  background: #dbe9ff;
+}
+
+.pv3-flow .react-flow__handle {
+  width: 7px;
+  height: 7px;
+  min-width: 0;
+  min-height: 0;
+  background: #6b7280;
+  border: 1px solid #fff;
+  cursor: inherit;
+}
+
+.pv3-flow .react-flow__controls-button {
+  width: 44px;
+  height: 44px;
+}
+
+.pv3-flow__legend {
+  padding: 8px 12px;
+  border: 1px solid var(--default-border-color);
+  border-radius: 6px;
+  background: var(--xy-background-color, #fff);
+  color: var(--xy-node-color, inherit);
+  font-size: 12px;
+  line-height: 20px;
+}
+
+.pv3-flow__key {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  margin-right: 8px;
+  vertical-align: -2px;
+  border: 1px solid #9370db;
+  border-radius: 2px;
+  background: #ececff;
+}
+
+.pv3-flow__key--plugin {
+  border-color: #b8960b;
+  background: #fff3b0;
+}
+
+.pv3-flow__key--price {
+  border-color: #d9822b;
+  background: #ffe0b2;
+}
+
+.pv3-flow__key--copy {
+  border-color: #4a7bd0;
+  background: #dbe9ff;
+}
+
+/* the text shown when the diagram's libraries do not load */
+.pv3-flow:not(:has(.react-flow)) {
+  display: grid;
+  place-items: center;
 }

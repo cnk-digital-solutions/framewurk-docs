@@ -1,0 +1,25 @@
+---
+title: "Charge group"
+description: "A named list of up to ten Offer API price codes, tried in order, that a product category uses as one price source."
+icon: "layers"
+---
+
+A **charge group** is a named list of up to ten Offer API price codes. A [product category](/products-v3/product-category) or a [product category for cart abandon](/products-v3/cart-abandon-category) names it as the **via Charge Group** source of a price slot, see [Price sources](/products-v3/product-category#price-sources). Charge groups are managed under **Charge groups**, in the **Prices: Offer API** section of the admin.
+
+## How a group gives a price
+
+- Each **Charge** is one Offer API price code, chosen with the same price picker as a category's **via Offer API** code. A code names an offer, a rate plan and one or more charges, and its charges are added up.
+- For each visitor the codes are tried in order, from **Charge #1** down. The first one that has a price for the visitor's country gives the price.
+- A code has a price for a country only when every charge it names has one there.
+- The price is converted and rounded as for any other source, and the saving is the one of the code that gave the price, see [Period, rounding and savings](/products-v3/product-category#period-rounding-and-savings).
+- When no code of the group has a price for the country, the slot goes on to its next source.
+
+## When to use a group
+
+Use a group when one Offer API price code does not cover every country the product is sold in: list the codes that cover them together, the preferred one first. A single code that covers every country can go straight into the category's **via Offer API** field.
+
+A group is shared. Any number of categories can name the same group, in any of their three price slots, and a change to the group changes the price of all of them.
+
+## Dependencies
+
+Deleting a charge group clears the field on the categories that named it. Their slots then use the sources they have left.

@@ -17,95 +17,18 @@ The **Products: V3** section of the admin holds the data that the [Products](/pl
 | **Copy tags** | The name that ties a product category to its product details | [Copy tag](/products-v3/copy-tag) |
 | **Product details** | The copy for one copy tag in one country: name, description, packshot, label, features and the **Single product view** content | [Product detail](/products-v3/product-detail) |
 | **Product features** | A reusable feature line with up to five parameters, shown in the overlay and the comparison table | [Product feature](/products-v3/product-feature) |
+| **PRODUCT: product detail feature links** | What one product detail sets for one of its features: the values of the feature's placeholders, and whether it shows in the single product view | [Feature link](/products-v3/feature-link) |
 | **Product feature groups** | Ordered sets of features that group the rows of the comparison table | [Product feature group](/products-v3/product-feature-group) |
 | **Price expressions** | How the primary price is written, for example `#price# per month`, and its billing period | [Price expression](/products-v3/price-expression) |
 | **Followup product expressions** | How the follow-up price is written, typically the price after an introductory period | [Followup price expression](/products-v3/followup-price-expression) |
+| **Charge groups**, in the **Prices: Offer API** section | A named list of Offer API price codes, tried in order, that a category uses as one price source | [Charge group](/products-v3/charge-group) |
 | **Product category groups (for comparison page dropdowns)** | Named sets of product categories offered in the comparison dropdowns on top of the products on the page | [Product category group](/products-v3/product-category-group) |
 
 ## How the entities relate
 
-Each box is one entity. Only the fields that link it to other entities are listed, not the entity's full set of fields. **Product categories** stands for both kinds of category, see [Product categories](#product-categories) below; the follow-up price expression belongs to the regular one only. The full price and follow-up price slots repeat the three price code fields. Solid arrows are required links, dotted arrows optional ones. Click an entity's name to open its page.
+Each box is one entity. Only the fields that link it to other entities are listed, not the entity's full set of fields, and each arrow starts at the field that makes the link. **Product categories** stands for both kinds of category, see [Product categories](#product-categories) below. The full price and follow-up price slots repeat the three price code fields. Click an entity's name to open its page. Drag a box to move it and the background to pan; the buttons zoom.
 
-```mermaid
-%%{init: {"flowchart": {"defaultRenderer": "elk"}, "markdownAutoWrap": false}}%%
-flowchart TB
-    PS["`**Products plugin**
-Product category group`"]
-    PP["`**Product plugin**
-Product category`"]
-    CA["`**Cart Abandon Overlay plugin**
-Product category for cart abandon`"]
-    PC["`**Product categories**
-Copy tag
-Price expression
-Followup price expression
-Price code
-Price code via Offer API
-Price code via Charge Group`"]
-    CG["`**Product category group**
-Product categories`"]
-    PE["`**Price expression**`"]
-    FE["`**Followup price expression**`"]
-    CHG["`**Charge group**
-Charges 1 to 10`"]
-    OA["`**Offer API prices**`"]
-    LP["`**Print and digital price entries**`"]
-    CT["`**Copy tag**`"]
-    PD["`**Product detail**
-Copy tag
-Product features
-Single product view`"]
-    FL["`**Feature link**
-Product detail
-Product feature`"]
-    PF["`**Product feature**`"]
-    FG["`**Product feature group**
-Features`"]
-    OV["`**Single product view content**`"]
-
-    PP -- product category --> PC
-    CA -- product category for cart abandon --> PC
-    PS -. comparison dropdowns .-> CG
-    CG -- product categories --> PC
-    PC -- copy tag --> CT
-    PC -- price expression --> PE
-    PC -. followup price expression .-> FE
-    PC -. via Offer API .-> OA
-    PC -. via Charge Group .-> CHG
-    CHG -- charges --> OA
-    PC -. price code .-> LP
-    PD -- copy tag --> CT
-    PD -. product features .-> FL
-    FL -- product feature --> PF
-    FG -. features .-> PF
-    PD -- single product view --> OV
-
-    classDef plugin fill:#fff3b0,stroke:#b8960b
-    classDef price fill:#ffe0b2,stroke:#d9822b
-    classDef copy fill:#dbe9ff,stroke:#4a7bd0
-    class PS,PP,CA plugin
-    class PE,FE,CHG,OA,LP price
-    class CT,PD,FL,PF,FG,OV copy
-    click PS "/plugins/products" "Products plugin"
-    click PP "/plugins/products/product" "Product plugin"
-    click PC "#product-categories" "Product categories"
-    click CA "/plugins/cart-abandon-overlay" "Cart Abandon Overlay plugin"
-    click CT "/products-v3/copy-tag" "Copy tag"
-    click PE "/products-v3/price-expression" "Price expression"
-    click FE "/products-v3/followup-price-expression" "Followup price expression"
-    click CG "/products-v3/product-category-group" "Product category group"
-    click PD "/products-v3/product-detail" "Product detail"
-    click PF "/products-v3/product-feature" "Product feature"
-    click FG "/products-v3/product-feature-group" "Product feature group"
-    click OV "/products-v3/product-detail#single-product-view" "Single product view content"
-```
-
-<div style={{display: 'flex', flexWrap: 'wrap', gap: '0.5rem 1.75rem', margin: '0.25rem 0 1.5rem', fontSize: '0.9rem'}}>
-  <span><span style={{display: 'inline-block', width: '0.9rem', height: '0.9rem', background: '#fff3b0', border: '1px solid #b8960b', borderRadius: '2px', verticalAlign: '-0.1rem', marginRight: '0.4rem'}}></span>CMS plugin on the page</span>
-  <span><span style={{display: 'inline-block', width: '0.9rem', height: '0.9rem', background: '#ffe0b2', border: '1px solid #d9822b', borderRadius: '2px', verticalAlign: '-0.1rem', marginRight: '0.4rem'}}></span>Prices</span>
-  <span><span style={{display: 'inline-block', width: '0.9rem', height: '0.9rem', background: '#dbe9ff', border: '1px solid #4a7bd0', borderRadius: '2px', verticalAlign: '-0.1rem', marginRight: '0.4rem'}}></span>Copy</span>
-  <span><span style={{display: 'inline-block', width: '0.9rem', height: '0.9rem', background: '#ECECFF', border: '1px solid #9370DB', borderRadius: '2px', verticalAlign: '-0.1rem', marginRight: '0.4rem'}}></span>Product categories and their groups</span>
-</div>
+<div data-products-v3-flow className="pv3-flow"></div>
 
 ## Product categories
 

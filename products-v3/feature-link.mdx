@@ -1,0 +1,58 @@
+---
+title: "Feature link"
+description: "What one product detail sets for one of its product features: the values that fill the feature's placeholders, and whether the feature shows in the single product view."
+icon: "link-2"
+---
+
+A **feature link** joins one [product feature](/products-v3/product-feature) to one [product detail](/products-v3/product-detail). Every feature chosen under **Product Features** on a product detail has one. The feature holds the texts, written once and shared by every product that lists it. The link holds what this product alone says about the feature: the values that fill the feature's placeholders, and whether the feature shows in the [single product view](/products-v3/product-detail#single-product-view).
+
+## Opening a feature link
+
+<Steps>
+  <Step title="Choose the feature">
+    On the product detail, tick the feature under **Product Features**.
+  </Step>
+  <Step title="Save the product detail">
+    The link is made when the product detail is saved. **Customise** shows next to the features that were already chosen when the page opened.
+  </Step>
+  <Step title="Click Customise">
+    **Customise**, next to the feature, opens its link for this product detail.
+  </Step>
+</Steps>
+
+A link is named after its pair, the product name and the feature's **Internal name**, for example `Premium Digital → Devices`. All links are also listed under **PRODUCT: product detail feature links**. A link always starts on a product detail, by choosing a feature there.
+
+## Placeholders and their values
+
+The texts of a feature can hold up to five placeholders, `#param1#` to `#param5#`. The link fills them for its product detail: **Param 1** replaces `#param1#`, **Param 2** replaces `#param2#`, and so on to **Param 5**.
+
+Take a feature whose **Description** reads `Read on up to #param1# devices at once.` and whose **Param 1 default** is `3`:
+
+| Product detail | Param 1 of its link | Visitors read |
+| --- | --- | --- |
+| Standard Digital | *blank* | Read on up to 3 devices at once. |
+| Premium Digital | `5` | Read on up to 5 devices at once. |
+
+- A value replaces its placeholder everywhere it occurs, in every text of the feature that takes placeholders, see [Parameters](/products-v3/product-feature#parameters).
+- A blank value falls back to the default of the feature, **Param 1 default** to **Param 5 default**. With both blank, the placeholder is removed and the rest of the text stays.
+- A value whose placeholder is in none of the feature's texts shows nowhere.
+- The values belong to the pair. The same feature on another product detail has its own link and its own values. Product details of the same copy tag for different countries are separate product details, so each sets its own.
+
+The values apply wherever the feature shows for this product: in the **Features** plugin of the single product view, in the [Cart Abandon Overlay](/products-v3/product-detail#in-the-cart-abandon-overlay), and in this product's column of the [comparison table](/products-v3/product-feature#in-the-comparison-table).
+
+## Show in product overlay
+
+**Show in product overlay** decides, for this product alone, whether the feature shows in the single product view. The comparison table follows the feature itself, see [Where a feature shows](/products-v3/product-feature#where-a-feature-shows).
+
+The product detail shows the outcome in brackets after each chosen feature, for example **Overlay only**.
+
+## Keeping and losing the values
+
+- Saving the product detail keeps the values of every feature that stays chosen, also when the features change order.
+- Unticking a feature and saving the product detail deletes the link with its values. Choosing the feature again starts a new link, with every value blank.
+- **Delete** on the link takes the feature off the product detail, as unticking it does.
+- A product detail writes its links anew every time it is saved. A link left open in another tab from before that save is no longer there: open it again with **Customise**.
+
+## Dependencies
+
+Deleting a product detail or a product feature deletes their feature links.

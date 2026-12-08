@@ -26,7 +26,7 @@ A category has three price slots.
 
 Every slot can name up to three sources. They are tried in this order, and the first one that yields a price for the visitor's country wins:
 
-1. **via Charge Group**: a charge group from the **Prices: Offer API** admin section, a named list of up to ten Offer API price codes tried in order.
+1. **via Charge Group**: a [charge group](/products-v3/charge-group) from the **Prices: Offer API** admin section, a named list of up to ten Offer API price codes tried in order.
 2. **via Offer API**: a single Offer API price code chosen with the price picker. A code names an offer, a rate plan and one or more charges; the charges are added up.
 3. **Price code**: a legacy price code. The price comes from the print price entries for the visitor's country, or failing that from the digital price entries of the country's price group, both under the **Prices: Manual** admin section.
 
@@ -81,5 +81,5 @@ When the category would show no card in the chosen country, each frame says **No
 ## Dependencies
 
 - A copy tag or price expression that a product category uses cannot be deleted. Re-point or delete the categories first.
-- Deleting a charge group or a follow-up expression clears that field on the categories that used it.
+- Deleting a [charge group](/products-v3/charge-group) or a follow-up expression clears that field on the categories that used it.
 - Deleting a product category does not touch the Product plugins that pointed at it. Their cards are hidden on the page, and in the structure board they show as `--`.
