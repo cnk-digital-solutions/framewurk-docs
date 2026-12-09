@@ -29,7 +29,7 @@
     ['OA', 'price', 'Offer API prices', '', [], 1090, 470],
   ];
 
-  // from entity, its field, to entity, the field the arrow ends at ('' = the entity's name)
+  // entity, its field that makes the link, linked entity, the linked entity's field the line ends at ('' = its name)
   var LINKS = [
     ['PS', 'Product category group', 'CG', ''],
     ['PP', 'Product category', 'PC', ''],
@@ -132,7 +132,8 @@
         sourceHandle: 'out:' + l[1],
         target: l[2],
         targetHandle: l[3] ? 'in:' + l[3] : 'in',
-        markerEnd: { type: flow.MarkerType.ArrowClosed, color: EDGE_COLOUR, width: 18, height: 18 },
+        // the arrowhead sits at the field's end of the line
+        markerStart: { type: flow.MarkerType.ArrowClosed, color: EDGE_COLOUR, width: 18, height: 18 },
         style: { stroke: EDGE_COLOUR, strokeWidth: 1.5 },
       };
     });
