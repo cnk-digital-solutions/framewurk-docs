@@ -69,6 +69,14 @@
                         ]
                       },
                       {
+                        "group": "Journalists (Video)",
+                        "icon": "clapperboard",
+                        "root": "plugins/journalists-video",
+                        "pages": [
+                          "plugins/journalists-video/journalist"
+                        ]
+                      },
+                      {
                         "group": "Products",
                         "icon": "shopping-bag",
                         "root": "plugins/products",
@@ -84,24 +92,6 @@
                         "pages": [
                           "plugins/teasers/item",
                           "plugins/teasers/item-api"
-                        ]
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "group": "V3 Plugins - WIP",
-                "pages": [
-                  {
-                    "group": "Custom Widgets",
-                    "pages": [
-                      {
-                        "group": "Journalists (Video)",
-                        "icon": "clapperboard",
-                        "root": "plugins/journalists-video",
-                        "pages": [
-                          "plugins/journalists-video/journalist"
                         ]
                       }
                     ]
