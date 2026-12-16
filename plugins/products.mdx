@@ -46,6 +46,7 @@ The variants share most of the form, arranged in the following groups. **Product
 ### Navigation configuration
 
 - **Show navigation** (on by default) controls the sticky bar with the **Subscribe**, **Compare** and **Why the FT** tabs. Untick it to show the product cards alone: the bar is not rendered, and the **Compare section** and **Why the FT** settings disappear from the form. The three subscription check fields disappear as well, because that link lives in the bar.
+- **Space above** appears when **Show navigation** is unticked. **No space above** puts the first content of the section on its top edge, so that the plugin before the section decides the space between the two. Ticking **Show navigation** again sets it back to **Default spacing**. See [space above](#space-above).
 - **Subscription check text** and **Subscription check link** define the "Check if your organisation subscribes" link at the right-hand end of the navigation bar, in every variant. Both must be set for the link to appear.
 - **Subscription check link mobile position** places that link on narrow screens (below 600px), where the bar has no room for it: **Below navigation** (the default) is a full-width strip directly under the bar; **After the first product** is a tile among the product cards, right after the first one. With a single product the tile setting is ignored and the strip is used. See [where the links appear](#where-the-links-appear).
 
@@ -159,6 +160,14 @@ The navigation bar is sticky and holds up to three tabs:
 If the visitor has scrolled past the top of the section, switching tabs scrolls back up to it.
 
 With **Show navigation** off there is no bar and no tabs: the section shows the product cards only. In the grouped variant the group dropdown row then sticks to the top of the viewport instead of below the bar.
+
+### Space above
+
+Without the navigation bar, the section still starts with the space that separates its content from the bar: up to 64px from M up (740px and up) and 16 to 40px below 740px, depending on what comes first. That is **Default spacing**.
+
+With **No space above**, what comes first sits on the top edge of the section. The space above it is then the space that the plugin before the section leaves.
+
+The group dropdown row and a **Products Heading (Mobile)** inside the section are bars that sit on the top edge with either setting, so there the setting makes no visible difference. The spaces inside the section stay as they are: under the **Product Heading**, under the mobile heading and between the rows.
 
 ### Where the links appear
 
