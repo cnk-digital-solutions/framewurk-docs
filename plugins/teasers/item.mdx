@@ -1,14 +1,14 @@
 ---
 title: "Teaser Item"
-description: "One hand-authored teaser card: image, topic label and a linked heading, optionally pre-filled from an FT.com article URL."
+description: "One hand-authored teaser card: image, topic label and heading, linked to an article and optionally pre-filled from an FT.com article URL."
 icon: "newspaper"
 ---
 
-**Teaser Item** is a child of the [Teasers](/plugins/teasers) widget. Each item is one card: an image at the top, an optional topic label, and a heading that acts as the card's link.
+**Teaser Item** is a child of the [Teasers](/plugins/teasers) widget. Each item is one card: an image at the top, an optional topic label, and a heading. The image and the heading both link to the article.
 
 ## Pre-filling from an FT.com article
 
-Paste an **FT.com article URL** and leave the field: the heading, topic, image and an external link to the article are filled in automatically. Everything can then be edited - the URL is only used for the fetch, so changing the fields afterwards does not undo your edits.
+Paste an **FT.com article URL** and leave the field: the heading, topic, standfirst, image and an external link to the article are filled in automatically. Everything can then be edited - the URL is only used for the fetch, so changing the fields afterwards does not undo your edits.
 
 If the fetch fails (for example for a very fresh or non-public article), fill the fields in by hand.
 
@@ -21,6 +21,10 @@ Two sources are possible, and the uploaded image wins:
 
 A card with neither simply has no image.
 
+## The standfirst
+
+The standfirst appears only when the item is the first child and the parent shows its [first article as a hero](/plugins/teasers#the-first-article-as-a-hero). An ordinary card never shows it.
+
 ## The link
 
-The **heading** is the clickable element of the card. Choose an **Action** as on other plugins; articles fetched from FT.com get an external link opening in a new window.
+The **image** and the **heading** are the clickable elements of the card, and both open the same link. Choose an **Action** as on other plugins; articles fetched from FT.com get an external link opening in a new window.

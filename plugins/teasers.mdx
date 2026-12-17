@@ -4,7 +4,7 @@ description: "A row of FT article teaser cards. The cards can be authored by han
 icon: "layout-grid"
 ---
 
-The **Teasers** widget shows a set of article teaser cards: an image, a topic label and a heading that links to the article. On desktop the cards sit in a grid of four per row; on smaller screens the same cards become a carousel/marquee.
+The **Teasers** widget shows a set of article teaser cards: an image, a topic label and a heading. The image and the heading both link to the article. On desktop the cards sit in a grid of four per row; on smaller screens the same cards become a carousel/marquee. The first article can also be shown larger, as a [hero](#the-first-article-as-a-hero).
 
 It is a content plugin that sits **inside a Column or a Container**.
 
@@ -40,22 +40,50 @@ Ticking **API driven** on the parent turns the whole widget into a live view of 
 
 Use this mode when the widget should simply track a stream. To mix live articles with hand-picked ones, leave the box unticked and use an [API-driven Teaser Item](/plugins/teasers/item-api) among the manual cards instead.
 
+## RSS and the byline filter
+
+The articles normally come from the **Concept ID**: everything the FT has tagged with that topic or person. For an author this can include articles by other people that only mention them. Tick **Fetch content via RSS** to show the articles listed on the stream page itself instead.
+
+With RSS on, the **Byline filter** narrows the stream to one author. Use it to show one person's articles from a topic stream, for example only Martin Wolf's articles from `https://www.ft.com/global-economy`.
+
+- The filter looks through the 75 newest entries of the stream. An author with few recent articles there can fill fewer cards than you asked for.
+- If no article matches, the widget shows the unfiltered stream. If you see other authors, check the spelling of the name against a byline on FT.com.
+
+The same options are available on the [API-driven Teaser Item](/plugins/teasers/item-api).
+
+## The first article as a hero
+
+Tick **Show the first article as a hero** to give the first article a row of its own above the others, with a large image, a larger heading and the article's standfirst. A thin line separates it from the cards below. If it is the only article, there is no line.
+
+The hero is whichever article comes first:
+
+- In API-driven mode, it is the newest article of the stream.
+- With child plugins, it is the first child. If that is an [API-driven Teaser Item](/plugins/teasers/item-api), its first article becomes the hero and the rest stay among the cards.
+
+Live articles bring their own standfirst. For a [Teaser Item](/plugins/teasers/item), it comes from the item's **Standfirst** field.
+
+The hero counts towards **Number of articles to show**. For a hero and one full row of four cards, choose 5.
+
 ## Article freshness
 
 Stream articles are fetched and cached on the server, and refreshed in the background roughly every **1 hour**. A newly published FT article can therefore take up to that long to appear on the page.
+
+When you enter a new name for the byline filter, the server first has to search the stream for it. The right articles can take about a minute to appear after you save. Check the preview before you publish, so that visitors do not get the unfiltered articles in the meantime.
 
 ## Behaviour
 
 ### Desktop: a grid
 
-At L and XL (1024px and up) the cards form a grid, **four per row**, aligned with the page grid and separated by thin divider lines between columns and between rows. More than four cards wrap onto further rows.
+At L and XL (1024px and up) the cards form a grid, **four per row**, aligned with the page grid and separated by thin divider lines between columns and between rows. More than four cards wrap onto further rows. A hero has its own row above the grid: the image on the left half, the text on the right.
 
 ### Tablet: a marquee
 
 At S and M (490 to 1023px) the grid is replaced by an auto-scrolling marquee of cards. It drifts sideways continuously, loops, pauses while it is off screen or being dragged, and can be dragged with mouse or touch to move through the cards.
 
+From 740px up, a hero keeps its own row above the marquee. Below that, it is the first card of the marquee and looks like the others.
+
 ### Phone: a carousel
 
-Below 490px the cards become a swipeable carousel showing one centred card at a time, looping endlessly.
+Below 490px the cards become a swipeable carousel showing one centred card at a time, looping endlessly. A hero is an ordinary card here too, in first place.
 
-All cards are shown at every breakpoint - the carousel and marquee contain the same cards as the grid.
+All articles are shown at every breakpoint - the carousel and marquee contain the same cards as the grid.
